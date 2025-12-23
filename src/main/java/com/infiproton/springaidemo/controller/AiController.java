@@ -1,22 +1,21 @@
 package com.infiproton.springaidemo.controller;
 
-import com.infiproton.springaidemo.service.AiService;
+import com.infiproton.springaidemo.dto.AskAiRequest;
+import com.infiproton.springaidemo.dto.AskAiResponse;
+import com.infiproton.springaidemo.service.AiApplicationService;
 import lombok.AllArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/")
+@RequestMapping("/api/ai")
 @AllArgsConstructor
 class AiController {
 
-    private final AiService aiService;
+    private final AiApplicationService aiApplicationService;
 
-    @GetMapping("/ask")
-    public String ask(@RequestParam String prompt) {
-        return aiService.ask(prompt);
+    @PostMapping("/ask")
+    public AskAiResponse ask(@RequestBody AskAiRequest request) {
+        return aiApplicationService.ask(request);
     }
 
 }
